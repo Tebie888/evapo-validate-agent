@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvapoValidate Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="hero">
+        <nav class="nav">
+            <div class="brand">
+                <span class="brand-mark">ET</span>
+                <div>
+                    <strong>EvapoValidate Agent</strong>
+                    <small>遥感蒸散发产品验证系统</small>
+                </div>
+            </div>
+            <a href="/api/health" target="_blank">API Health</a>
+        </nav>
+        <section class="hero-content">
+            <div>
+                <p class="eyebrow">GIS / RS · ET Product Validation</p>
+                <h1>多尺度蒸散发产品精度检验与智能诊断平台</h1>
+                <p class="lead">围绕点尺度、面尺度与过渡尺度验证，完成 ET 产品误差计算、水量平衡闭合分析、极端事件响应评估和 Agent 诊断报告生成。</p>
+                <div class="hero-actions">
+                    <button onclick="loadSample('point')">加载点尺度示例</button>
+                    <button onclick="loadSample('basin')" class="secondary">加载面尺度示例</button>
+                    <button onclick="loadSample('transition')" class="secondary">加载过渡尺度示例</button>
+                </div>
+            </div>
+            <div class="metric-card glass">
+                <span>Validation Flow</span>
+                <strong>Data → Metrics → Diagnosis → Report</strong>
+                <p>上传 CSV 后，后端真实计算指标并生成结构化诊断建议。</p>
+            </div>
+        </section>
+    </header>
+
+    <main class="container">
+        <section class="grid three">
+            <article class="card scale-card">
+                <h2>点尺度验证</h2>
+                <p>站点观测 ET 与产品 ET 对比，计算 R、RMSE、MAE、MRE。</p>
+                <input type="file" id="pointFile" accept=".csv">
+                <button onclick="uploadAndValidate('point')">上传并分析</button>
+            </article>
+            <article class="card scale-card">
+                <h2>面尺度验证</h2>
+                <p>基于 ETwb = P - Q - ΔS，计算水量平衡闭合误差。</p>
+                <input type="file" id="basinFile" accept=".csv">
+                <button onclick="uploadAndValidate('basin')">上传并分析</button>
+            </article>
+            <article class="card scale-card">
+                <h2>过渡尺度验证</h2>
+                <p>评估干旱、强降水等极端事件下产品响应方向与误差。</p>
+                <input type="file" id="transitionFile" accept=".csv">
+                <button onclick="uploadAndValidate('transition')">上传并分析</button>
+            </article>
+        </section>
+
+        <section class="dashboard">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">Result Dashboard</p>
+                    <h2>验证结果</h2>
+                </div>
+                <button id="exportBtn" onclick="exportReport()" disabled>导出报告包</button>
+            </div>
+            <div id="status" class="status">请选择示例数据或上传 CSV 文件。</div>
+            <div id="summaryCards" class="grid four"></div>
+            <div class="grid two">
+                <article class="card">
+                    <h3>指标可视化</h3>
+                    <canvas id="chart" width="600" height="320"></canvas>
+                </article>
+                <article class="card">
+                    <h3>Agent 诊断</h3>
+                    <div id="agentSteps" class="agent-list"></div>
+                </article>
+            </div>
+            <article class="card">
+                <h3>报告摘要</h3>
+                <pre id="reportText">暂无报告。</pre>
+            </article>
+            <article class="card">
+                <h3>原始 JSON</h3>
+                <pre id="jsonView">{}</pre>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <span>EvapoValidate Agent</span>
+        <span>Research-oriented ET product validation system</span>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

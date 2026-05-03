@@ -1,0 +1,9 @@
+date,region,event_type,severity,reference_anomaly,product_anomaly
+2024-06-11,Aksu,drought,0.73,-0.28,-0.22
+2024-06-18,Aksu,drought,0.81,-0.32,-0.19
+2024-07-03,Aksu,heatwave,0.69,0.24,0.20
+2024-07-15,Aksu,heavy_rain,0.76,0.31,0.25
+2024-07-26,Ili,drought,0.67,-0.22,-0.17
+2024-08-02,Ili,heavy_rain,0.84,0.38,0.35
+2024-08-13,Ili,heatwave,0.71,0.26,0.18
+2024-08-21,Ili,drought,0.79,-0.29,-0.24
